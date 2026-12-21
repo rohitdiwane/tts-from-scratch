@@ -170,7 +170,7 @@ parity with any other system is claimed. Experiment ideas and the details to rec
 * Vocoder design follows HiFi-GAN: Kong, Kim and Bae, *HiFi-GAN: Generative Adversarial Networks for
   Efficient and High Fidelity Speech Synthesis*, NeurIPS 2020.
 
-## License
+<!-- ## License
 
 Add a license file before publishing (for example MIT or Apache-2.0). The dataset and tools above have their
-own licenses.
+own licenses. -->
