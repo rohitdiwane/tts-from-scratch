@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="686" viewBox="0 0 1360 686" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="1360" height="686" fill="#ffffff"/>
+<text x="680.0" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="#222">tts-from-scratch: how the system is trained</text>
+<text x="680.0" y="57" text-anchor="middle" font-size="14" fill="#555">Every weight is trained from random initialization on LJSpeech. Nothing pretrained is used.</text>
+<rect x="20" y="74" width="1320" height="122" rx="12" fill="#EAF1FD"/>
+<text x="1322" y="98" text-anchor="end" font-size="15" font-weight="700" fill="#3F73C9">1  Data preparation  (once, on CPU)</text>
+<rect x="129.0" y="116" width="190" height="70" rx="9" fill="#D3E3FC" stroke="#3F73C9" stroke-width="1.6"/>
+<text x="224.0" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">LJSpeech</text>
+<text x="224.0" y="159" text-anchor="middle" font-size="11.5" fill="#444">13,100 wav files</text>
+<text x="224.0" y="174" text-anchor="middle" font-size="11.5" fill="#444">+ transcripts</text>
+<rect x="357.0" y="116" width="190" height="70" rx="9" fill="#D3E3FC" stroke="#3F73C9" stroke-width="1.6"/>
+<text x="452.0" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">prepare_ljspeech.py</text>
+<text x="452.0" y="159" text-anchor="middle" font-size="11.5" fill="#444">wav + .lab pairs</text>
+<text x="452.0" y="174" text-anchor="middle" font-size="11.5" fill="#444">for the aligner</text>
+<line x1="321.0" y1="151.0" x2="354.0" y2="151.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="585.0" y="116" width="190" height="70" rx="9" fill="#D3E3FC" stroke="#3F73C9" stroke-width="1.6"/>
+<text x="680.0" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Forced aligner (MFA)</text>
+<text x="680.0" y="159" text-anchor="middle" font-size="11.5" fill="#444">start/end time of every</text>
+<text x="680.0" y="174" text-anchor="middle" font-size="11.5" fill="#444">phoneme (training labels)</text>
+<line x1="549.0" y1="151.0" x2="582.0" y2="151.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="813.0" y="116" width="190" height="70" rx="9" fill="#D3E3FC" stroke="#3F73C9" stroke-width="1.6"/>
+<text x="908.0" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">extract_features.py</text>
+<text x="908.0" y="159" text-anchor="middle" font-size="11.5" fill="#444">mel, pitch, voicing,</text>
+<text x="908.0" y="174" text-anchor="middle" font-size="11.5" fill="#444">frames per phoneme</text>
+<line x1="777.0" y1="151.0" x2="810.0" y2="151.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1041.0" y="116" width="190" height="70" rx="9" fill="#D3E3FC" stroke="#3F73C9" stroke-width="1.6"/>
+<text x="1136.0" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Features</text>
+<text x="1136.0" y="159" text-anchor="middle" font-size="11.5" fill="#444">data/features/*.pt</text>
+<text x="1136.0" y="174" text-anchor="middle" font-size="11.5" fill="#444">+ vocab.json</text>
+<line x1="1005.0" y1="151.0" x2="1038.0" y2="151.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="20" y="222" width="1320" height="122" rx="12" fill="#E8F5EC"/>
+<text x="1322" y="246" text-anchor="end" font-size="15" font-weight="700" fill="#2E8B57">2  Train the acoustic model  (train.py)</text>
+<rect x="90.0" y="264" width="165" height="70" rx="9" fill="#CDEBD6" stroke="#2E8B57" stroke-width="1.6"/>
+<text x="172.5" y="288" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Phoneme ids</text>
+<text x="172.5" y="307" text-anchor="middle" font-size="11.5" fill="#444">from the aligner&#x27;s</text>
+<text x="172.5" y="322" text-anchor="middle" font-size="11.5" fill="#444">phone list</text>
+<rect x="293.0" y="264" width="165" height="70" rx="9" fill="#CDEBD6" stroke="#2E8B57" stroke-width="1.6"/>
+<text x="375.5" y="288" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Encoder</text>
+<text x="375.5" y="307" text-anchor="middle" font-size="11.5" fill="#444">+ duration predictor</text>
+<text x="375.5" y="322" text-anchor="middle" font-size="11.5" fill="#444">(predicts frames)</text>
+<line x1="257.0" y1="299.0" x2="290.0" y2="299.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="496.0" y="264" width="165" height="70" rx="9" fill="#CDEBD6" stroke="#2E8B57" stroke-width="1.6"/>
+<text x="578.5" y="288" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Length regulator</text>
+<text x="578.5" y="307" text-anchor="middle" font-size="11.5" fill="#444">repeats each phoneme for</text>
+<text x="578.5" y="322" text-anchor="middle" font-size="11.5" fill="#444">its TRUE frame count</text>
+<line x1="460.0" y1="299.0" x2="493.0" y2="299.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="699.0" y="264" width="165" height="70" rx="9" fill="#CDEBD6" stroke="#2E8B57" stroke-width="1.6"/>
+<text x="781.5" y="288" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Decoder</text>
+<text x="781.5" y="307" text-anchor="middle" font-size="11.5" fill="#444">conv blocks →</text>
+<text x="781.5" y="322" text-anchor="middle" font-size="11.5" fill="#444">frame features</text>
+<line x1="663.0" y1="299.0" x2="696.0" y2="299.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="902.0" y="264" width="165" height="70" rx="9" fill="#CDEBD6" stroke="#2E8B57" stroke-width="1.6"/>
+<text x="984.5" y="288" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Predicted output</text>
+<text x="984.5" y="307" text-anchor="middle" font-size="11.5" fill="#444">mel + pitch +</text>
+<text x="984.5" y="322" text-anchor="middle" font-size="11.5" fill="#444">voicing</text>
+<line x1="866.0" y1="299.0" x2="899.0" y2="299.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1105.0" y="264" width="165" height="70" rx="9" fill="#CDEBD6" stroke="#2E8B57" stroke-width="1.6"/>
+<text x="1187.5" y="288" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Loss → best.pt</text>
+<text x="1187.5" y="307" text-anchor="middle" font-size="11.5" fill="#444">L1 on mel, duration,</text>
+<text x="1187.5" y="322" text-anchor="middle" font-size="11.5" fill="#444">pitch and voicing</text>
+<line x1="1069.0" y1="299.0" x2="1102.0" y2="299.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="20" y="370" width="1320" height="122" rx="12" fill="#FEF1E1"/>
+<text x="1322" y="394" text-anchor="end" font-size="15" font-weight="700" fill="#D9822B">3  Train the neural vocoder  (train_vocoder.py, separate run)</text>
+<rect x="90.0" y="412" width="165" height="70" rx="9" fill="#FDDDB5" stroke="#D9822B" stroke-width="1.6"/>
+<text x="172.5" y="436" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Real audio clips</text>
+<text x="172.5" y="455" text-anchor="middle" font-size="11.5" fill="#444">random 0.37 s pieces</text>
+<text x="172.5" y="470" text-anchor="middle" font-size="11.5" fill="#444">of the LJSpeech wavs</text>
+<rect x="293.0" y="412" width="165" height="70" rx="9" fill="#FDDDB5" stroke="#D9822B" stroke-width="1.6"/>
+<text x="375.5" y="436" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Real mel</text>
+<text x="375.5" y="455" text-anchor="middle" font-size="11.5" fill="#444">computed on the GPU,</text>
+<text x="375.5" y="470" text-anchor="middle" font-size="11.5" fill="#444">same settings as features</text>
+<line x1="257.0" y1="447.0" x2="290.0" y2="447.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="496.0" y="412" width="165" height="70" rx="9" fill="#FDDDB5" stroke="#D9822B" stroke-width="1.6"/>
+<text x="578.5" y="436" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Generator</text>
+<text x="578.5" y="455" text-anchor="middle" font-size="11.5" fill="#444">mel → fake waveform</text>
+<text x="578.5" y="470" text-anchor="middle" font-size="11.5" fill="#444">(upsamples 256×)</text>
+<line x1="460.0" y1="447.0" x2="493.0" y2="447.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="699.0" y="412" width="165" height="70" rx="9" fill="#FDDDB5" stroke="#D9822B" stroke-width="1.6"/>
+<text x="781.5" y="436" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">8 discriminators</text>
+<text x="781.5" y="455" text-anchor="middle" font-size="11.5" fill="#444">real vs fake audio</text>
+<text x="781.5" y="470" text-anchor="middle" font-size="11.5" fill="#444">(period + scale views)</text>
+<line x1="663.0" y1="447.0" x2="696.0" y2="447.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="902.0" y="412" width="165" height="70" rx="9" fill="#FDDDB5" stroke="#D9822B" stroke-width="1.6"/>
+<text x="984.5" y="436" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Generator loss</text>
+<text x="984.5" y="455" text-anchor="middle" font-size="11.5" fill="#444">mel L1 + fool the critics</text>
+<text x="984.5" y="470" text-anchor="middle" font-size="11.5" fill="#444">+ feature matching</text>
+<line x1="866.0" y1="447.0" x2="899.0" y2="447.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1105.0" y="412" width="165" height="70" rx="9" fill="#FDDDB5" stroke="#D9822B" stroke-width="1.6"/>
+<text x="1187.5" y="436" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">generator_N.pt</text>
+<text x="1187.5" y="455" text-anchor="middle" font-size="11.5" fill="#444">saved every</text>
+<text x="1187.5" y="470" text-anchor="middle" font-size="11.5" fill="#444">5,000 steps</text>
+<line x1="1069.0" y1="447.0" x2="1102.0" y2="447.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="20" y="518" width="1320" height="122" rx="12" fill="#F3EAFA"/>
+<text x="1322" y="542" text-anchor="end" font-size="15" font-weight="700" fill="#7E4FB0">4  Synthesize  (infer.py)</text>
+<rect x="90.0" y="560" width="165" height="70" rx="9" fill="#E2D0F3" stroke="#7E4FB0" stroke-width="1.6"/>
+<text x="172.5" y="584" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Your text</text>
+<text x="172.5" y="603" text-anchor="middle" font-size="11.5" fill="#444">any English</text>
+<text x="172.5" y="618" text-anchor="middle" font-size="11.5" fill="#444">sentence</text>
+<rect x="293.0" y="560" width="165" height="70" rx="9" fill="#E2D0F3" stroke="#7E4FB0" stroke-width="1.6"/>
+<text x="375.5" y="584" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">g2p-en</text>
+<text x="375.5" y="603" text-anchor="middle" font-size="11.5" fill="#444">text → phonemes,</text>
+<text x="375.5" y="618" text-anchor="middle" font-size="11.5" fill="#444">pauses at punctuation</text>
+<line x1="257.0" y1="595.0" x2="290.0" y2="595.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="496.0" y="560" width="165" height="70" rx="9" fill="#E2D0F3" stroke="#2E8B57" stroke-width="3.2"/>
+<text x="578.5" y="584" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Acoustic model</text>
+<text x="578.5" y="603" text-anchor="middle" font-size="11.5" fill="#444">best.pt, with</text>
+<text x="578.5" y="618" text-anchor="middle" font-size="11.5" fill="#444">PREDICTED durations</text>
+<line x1="460.0" y1="595.0" x2="493.0" y2="595.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="699.0" y="560" width="165" height="70" rx="9" fill="#E2D0F3" stroke="#7E4FB0" stroke-width="1.6"/>
+<text x="781.5" y="584" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Mel spectrogram</text>
+<text x="781.5" y="603" text-anchor="middle" font-size="11.5" fill="#444">80 bins per frame</text>
+<text x="781.5" y="618" text-anchor="middle" font-size="11.5" fill="#444">(22.05 kHz audio)</text>
+<line x1="663.0" y1="595.0" x2="696.0" y2="595.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="902.0" y="560" width="165" height="70" rx="9" fill="#E2D0F3" stroke="#D9822B" stroke-width="3.2"/>
+<text x="984.5" y="584" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">Vocoder</text>
+<text x="984.5" y="603" text-anchor="middle" font-size="11.5" fill="#444">generator_N.pt</text>
+<text x="984.5" y="618" text-anchor="middle" font-size="11.5" fill="#444">(or Griffin-Lim)</text>
+<line x1="866.0" y1="595.0" x2="899.0" y2="595.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1105.0" y="560" width="165" height="70" rx="9" fill="#E2D0F3" stroke="#7E4FB0" stroke-width="1.6"/>
+<text x="1187.5" y="584" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222">speech.wav</text>
+<text x="1187.5" y="603" text-anchor="middle" font-size="11.5" fill="#444">your synthesized</text>
+<text x="1187.5" y="618" text-anchor="middle" font-size="11.5" fill="#444">voice</text>
+<line x1="1069.0" y1="595.0" x2="1102.0" y2="595.0" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M1136.0,188 L1136.0,209.0 L172.5,209.0 L172.5,260" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="654.25" y="203.0" text-anchor="middle" font-size="12" fill="#444">features become the training data</text>
+<text x="680.0" y="662" text-anchor="middle" font-size="12" fill="#666">In step 4, the thick green border marks the model trained in step 2 and the thick orange border marks the vocoder trained in step 3.</text>
+<text x="680.0" y="678" text-anchor="middle" font-size="12" fill="#666">The aligner only makes training labels. It is never used at synthesis time.</text>
+</svg>

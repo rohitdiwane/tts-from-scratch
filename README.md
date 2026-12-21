@@ -11,6 +11,12 @@ whole pipeline runs from one dataset download to a speech file. It is not a stat
 text --> phonemes --> ScratchTTS (duration + acoustic model) --> mel spectrogram --> neural vocoder --> .wav
 ```
 
+## Training flow
+
+![How tts-from-scratch is trained: data preparation, acoustic model, neural vocoder, synthesis](docs/images/training_flow.png)
+
+The acoustic model (step 2) and the vocoder (step 3) are trained separately and only meet at synthesis (step 4).
+
 | Part | What it is | Size |
 |---|---|---|
 | Acoustic model | Conv encoder, duration predictor, length regulator, conv decoder (mel, pitch, voicing) | 3.13M params |
@@ -44,7 +50,7 @@ Requires Python 3.10+, PyTorch with CUDA for training (CPU is enough for the tes
 30 GB of disk for the dataset and features.
 
 ```bash
-git clone https://github.com/<your-username>/tts-from-scratch.git && cd tts-from-scratch
+git clone https://github.com/rohitdiwane/tts-from-scratch.git && cd tts-from-scratch
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -c "import nltk; [nltk.download(x) for x in ('averaged_perceptron_tagger_eng','cmudict')]"
@@ -170,7 +176,6 @@ parity with any other system is claimed. Experiment ideas and the details to rec
 * Vocoder design follows HiFi-GAN: Kong, Kim and Bae, *HiFi-GAN: Generative Adversarial Networks for
   Efficient and High Fidelity Speech Synthesis*, NeurIPS 2020.
 
-<!-- ## License
+## License
 
-Add a license file before publishing (for example MIT or Apache-2.0). The dataset and tools above have their
-own licenses. -->
+Apache-2.0. See [`LICENSE`](LICENSE). The dataset and the tools listed above have their own licenses.
