@@ -1,0 +1,24 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# data and training outputs (large; never commit)
+data/
+runs/
+hub_export/
+nested_backup/
+
+# model and audio files (publish weights on the Hugging Face Hub instead)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.wav
+*.TextGrid
+
+# misc
+.DS_Store
+*.zip
+progress.png

@@ -1,0 +1,16 @@
+{
+  "seed": 1234,
+  "wavs_dir": "data/LJSpeech-1.1/wavs",
+  "run_dir": "runs/vocoder",
+  "base_channels": 256,
+  "segment": 8192,
+  "batch_size": 16,
+  "num_workers": 4,
+  "lr": 0.0002,
+  "lr_decay": 0.999,
+  "mel_weight": 45.0,
+  "fm_weight": 2.0,
+  "max_steps": 200000,
+  "log_every": 100,
+  "save_every": 5000
+}
